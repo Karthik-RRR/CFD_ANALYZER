@@ -1,0 +1,122 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+
+<div class="animate__animated animate__fadeIn">
+
+	  <div class="mb-4">
+    <h3 class="text-center mb-5" style="font-family: 'Outfit';">Core Analysis Modules</h3>
+    <div class="row g-4">
+      
+      <div class="col-lg-4">
+		          <a href="{{ url_for('crop_recommend') }}" class="text-decoration-none">
+        <div class="card h-100 border-0 bg-transparent">
+          <div class="overflow-hidden rounded-4 mb-3">
+            <img src="{{ url_for('static', filename='images/s3.jpg') }}" class="img-fluid transition-img" alt="Models">
+          </div>
+            <h5 class="text-white hover-glow">CROP Models</h5>
+            <p class="text-secondary small">Define geometry, boundary conditions, and physics constraints for high-accuracy modeling.</p>
+        </div>
+		</a>
+      </div>
+
+      <div class="col-lg-4">
+		 <a href="{{ url_for('fertilizer_recommendation') }}" class="text-decoration-none">
+        <div class="card h-100 border-0 bg-transparent">
+          <div class="overflow-hidden rounded-4 mb-3">
+            <img src="{{ url_for('static', filename='images/s2.jpg') }}" class="img-fluid transition-img" alt="Simulation">
+          </div>
+         
+            <h5 class="text-white hover-glow">FERTILIZER MODEL</h5>
+            <p class="text-secondary small">Run heavy numerical solvers to visualize pressure gradients and transient flow behavior.</p>
+        </div>
+		</a>
+      </div>
+
+      <div class="col-lg-4">
+		<a href="{{ url_for('disease_prediction') }}" class="text-decoration-none">
+        <div class="card h-100 border-0 bg-transparent">
+          <div class="overflow-hidden rounded-4 mb-3">
+            <img src="{{ url_for('static', filename='images/s4.jpg') }}" class="img-fluid transition-img" alt="Insights">
+          </div>
+          
+            <h5 class="text-white hover-glow">DISEASE ANALYZER</h5>
+            <p class="text-secondary small">Intelligent post-processing to detect inefficiencies and optimization opportunities.</p>
+        </div>
+		</a>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="my-5" style="border-color: rgba(255,255,255,0.1);">
+
+
+
+  <div class="text-center mb-5">
+    <h2 class="display-5 fw-bold mb-3" style="font-family: 'Outfit', sans-serif;">Precision Intelligence</h2>
+    <p class="text-secondary mx-auto" style="max-width: 700px;">
+      Our platform bridges the gap between raw numerical data and high-level engineering decisions.
+    </p>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-6">
+      <div class="p-4 rounded-4" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);">
+        <h4 class="text-info mb-4" style="font-family: 'Outfit';">The Challenges We Solve</h4>
+        <ul class="list-unstyled">
+          <li class="mb-3 d-flex align-items-start">
+            <span class="me-3" style="color: var(--primary-glow);">01</span>
+            <span>Predicting complex fluid behavior in non-standard domains.</span>
+          </li>
+          <li class="mb-3 d-flex align-items-start">
+            <span class="me-3" style="color: var(--primary-glow);">02</span>
+            <span>Identifying the optimal turbulence model for specific flow regimes.</span>
+          </li>
+          <li class="mb-3 d-flex align-items-start">
+            <span class="me-3" style="color: var(--primary-glow);">03</span>
+            <span>Detecting velocity anomalies before physical prototyping.</span>
+          </li>
+          <li class="mb-3 d-flex align-items-start">
+            <span class="me-3" style="color: var(--primary-glow);">04</span>
+            <span>Automating optimization for maximum aerodynamic efficiency.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="h-100 rounded-4 overflow-hidden shadow-lg position-relative" style="min-height: 250px; background: url('{{ url_for('static', filename='images/core.jpg') }}') center/cover;">
+        <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(transparent, rgba(0,0,0,0.8));">
+          <small class="text-uppercase tracking-wider" style="color: var(--primary-glow); font-weight: 600;">System Diagnostics</small>
+          <h5 class="text-white">Real-time Vector Field Analysis</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</div>
+
+<style>
+  /* Local Styling for internal components */
+  .transition-img {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: grayscale(30%) brightness(80%);
+  }
+  .card:hover .transition-img {
+    transform: scale(1.1);
+    filter: grayscale(0%) brightness(100%);
+  }
+  .hover-glow {
+    transition: 0.3s;
+  }
+  .card:hover .hover-glow {
+    color: var(--primary-glow) !important;
+  }
+  .tracking-wider {
+    letter-spacing: 0.1em;
+  }
+</style>
+
+{% endblock %}

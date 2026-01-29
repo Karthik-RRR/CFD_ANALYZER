@@ -1,0 +1,184 @@
+{% extends 'layout.html' %} {% block body %}
+
+<div class="container py-5 animate__animated animate__fadeIn">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            <div class="terminal-card">
+                <div class="terminal-header d-flex align-items-center justify-content-between">
+                    <div class="d-flex gap-2">
+                        <span class="dot-red"></span>
+                        <span class="dot-amber"></span>
+                        <span class="dot-green"></span>
+                    </div>
+                    <small class="terminal-title">CFD_DATA_INGESTION_MODULE</small>
+                </div>
+
+                <div class="row g-0">
+                    <div class="col-md-7 p-4 p-lg-5">
+                        <form class="md-form" id="analysis-form">
+                            <div class="file-field">
+                                <div class="preview-zone z-depth-1-half mb-4" id="preview-box">
+                                    <img src="https://mdbootstrap.com/img/Photos/Others/placeholder.jpg" 
+                                         id="target-preview"
+                                         class="img-fluid rounded-3"
+                                         alt="upload placeholder">
+                                    <div class="upload-overlay">
+                                        <i class="bi bi-cloud-arrow-up fs-1"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <label class="btn-upload-trigger">
+                                        <span>Select Simulation Data</span>
+                                        <input type="file" hidden onchange="updatePreview(this)">
+                                    </label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-md-5 terminal-sidebar p-4 p-lg-5">
+                        <h6 class="text-info fw-bold mb-3 small tracking-widest">SYSTEM PARAMETERS</h6>
+                        <ul class="list-unstyled mb-0">
+                            <li class="stat-row">
+                                <span class="label">Format</span>
+                                <span class="value text-white">RAW / STL</span>
+                            </li>
+                            <li class="stat-row">
+                                <span class="label">Buffer</span>
+                                <span class="value text-white">Enabled</span>
+                            </li>
+                            <li class="stat-row">
+                                <span class="label">Engine</span>
+                                <span class="value text-white">V3-Fluid</span>
+                            </li>
+                        </ul>
+
+                        <div class="mt-5">
+                            <button type="submit" form="analysis-form" class="btn-terminal-action w-100">
+                                Start Analysis
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function updatePreview(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('target-preview').src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+
+<style>
+    .terminal-card {
+        background: rgba(15, 23, 42, 0.8);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.6);
+    }
+
+    .terminal-header {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 12px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .terminal-title {
+        color: #64748b;
+        font-family: 'Courier New', monospace;
+        letter-spacing: 1px;
+    }
+
+    /* Window Dots */
+    .dot-red { width: 10px; height: 10px; background: #ff5f56; border-radius: 50%; }
+    .dot-amber { width: 10px; height: 10px; background: #ffbd2e; border-radius: 50%; }
+    .dot-green { width: 10px; height: 10px; background: #27c93f; border-radius: 50%; }
+
+    .preview-zone {
+        position: relative;
+        background: #000;
+        border-radius: 12px;
+        aspect-ratio: 16/9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .upload-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 229, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: 0.3s;
+    }
+
+    .preview-zone:hover .upload-overlay { opacity: 1; }
+
+    .btn-upload-trigger {
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: 600;
+    }
+
+    .btn-upload-trigger:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--primary-glow);
+    }
+
+    .terminal-sidebar {
+        background: rgba(0, 0, 0, 0.2);
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .stat-row .label { color: #64748b; font-size: 0.8rem; text-transform: uppercase; }
+
+    .btn-terminal-action {
+        background: var(--primary-glow);
+        color: #030712;
+        border: none;
+        padding: 14px;
+        border-radius: 8px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+    .btn-terminal-action:hover {
+        filter: brightness(1.2);
+        box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+    }
+</style>
+
+{% endblock %}

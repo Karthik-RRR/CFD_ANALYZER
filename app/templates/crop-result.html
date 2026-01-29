@@ -1,0 +1,134 @@
+{% extends 'layout.html' %} 
+
+{% block body %}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 60vh;">
+  <div class="row justify-content-center w-100">
+    <div class="col-md-8 col-lg-6">
+      
+      <div class="result-card animate__animated animate__zoomIn">
+        <div class="text-center">
+          <div class="status-indicator">
+            <div class="dot"></div>
+            <span>Model Analysis Complete</span>
+          </div>
+          
+          <h2 class="result-label mt-4">Recommended Output</h2>
+          
+          <div class="prediction-highlight mt-2">
+            <span class="crop-name text-uppercase">{{ prediction }}</span>
+          </div>
+          
+          <p class="text-secondary mt-4 mb-0">
+            Based on the provided environmental parameters and fluid dynamics simulation, 
+            this choice offers the optimal yield efficiency for your specific farm conditions.
+          </p>
+          
+          <div class="mt-5">
+            <a href="{{ url_for('crop_recommend') }}" class="btn-action">
+              Run New Analysis
+            </a>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Result Card Styling */
+  .result-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px;
+    padding: 60px 40px;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--primary-glow, #00e5ff), transparent);
+  }
+
+  .result-label {
+    font-family: 'Outfit', sans-serif;
+    color: #94a3b8;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .prediction-highlight {
+    padding: 20px;
+    background: rgba(0, 229, 255, 0.05);
+    border-radius: 20px;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .crop-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--primary-glow, #00e5ff) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    line-height: 1.1;
+  }
+
+  /* Status Indicator pulse */
+  .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 255, 157, 0.1);
+    padding: 6px 16px;
+    border-radius: 100px;
+    color: #00ff9d;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #00ff9d;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00ff9d;
+    animation: pulse 1.5s infinite;
+  }
+
+  .btn-action {
+    display: inline-block;
+    padding: 12px 32px;
+    background: #fff;
+    color: #030712;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-action:hover {
+    background: var(--primary-glow, #00e5ff);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 229, 255, 0.3);
+    color: #000;
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+</style>
+
+{% endblock %}

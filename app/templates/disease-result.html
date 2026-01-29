@@ -1,0 +1,126 @@
+{% extends 'layout.html' %} {% block body %}
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 65vh;">
+    <div class="row justify-content-center w-100 animate__animated animate__zoomIn">
+        <div class="col-md-10 col-lg-7">
+            
+            <div class="result-display-card">
+                <div class="result-icon-wrapper">
+                    <div class="glow-pulse"></div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-cpu text-info" viewBox="0 0 16 16">
+                      <path d="M5 0a.5.5 0 0 1 .5.5V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 1 0V2h1V.5a.5.5 0 0 1 .5.5v1h1.5a.5.5 0 0 1 .5.5V3h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-.5.5H13v1h1.5a.5.5 0 0 1 0 1H13v1h1.5a.5.5 0 0 1 0 1H13v1h1.5a.5.5 0 0 1 0 1H13v1.5a.5.5 0 0 1-.5.5H11v1h-1.5a.5.5 0 0 1 0-1H9v1h-1.5a.5.5 0 0 1 0-1H7v1h-1.5a.5.5 0 0 1 0-1H5v1.5a.5.5 0 0 1-.5.5H3v-1H1.5a.5.5 0 0 1 0-1H3v-1H1.5a.5.5 0 0 1 0-1H3v-1H1.5a.5.5 0 0 1 0-1H3v-1H1.5a.5.5 0 0 1 0-1H3V11H1.5a.5.5 0 0 1-.5-.5V9H.5a.5.5 0 0 1 0-1H1V7H.5a.5.5 0 0 1 0-1H1V5H.5a.5.5 0 0 1 0-1H1V3H.5a.5.5 0 0 1-.5-.5V1.5A.5.5 0 0 1 .5 1H2V.5a.5.5 0 0 1 .5-.5V1h1V.5a.5.5 0 0 1 .5-.5V1h1V.5a.5.5 0 0 1 .5-.5z"/>
+                    </svg>
+                </div>
+
+                <h3 class="result-title mt-4">Analysis Report</h3>
+                <div class="divider mx-auto"></div>
+
+                <div class="prediction-container my-4">
+                    <p class="prediction-text">{{ prediction | safe }}</p>
+                </div>
+
+                <div class="action-footer mt-5">
+                    <button onclick="window.print()" class="btn-outline-custom me-2">Download PDF</button>
+                    <a href="{{ url_for('home') }}" class="btn-solid-custom">Back to Dashboard</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .result-display-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 40px;
+        padding: 60px 30px;
+        text-align: center;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .result-icon-wrapper {
+        position: relative;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    .glow-pulse {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80px;
+        height: 80px;
+        background: rgba(0, 229, 255, 0.2);
+        border-radius: 50%;
+        filter: blur(15px);
+        animation: pulse-glow 2s infinite;
+    }
+
+    .result-title {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #94a3b8;
+    }
+
+    .divider {
+        width: 60px;
+        height: 3px;
+        background: var(--primary-glow);
+        border-radius: 10px;
+    }
+
+    .prediction-container {
+        padding: 30px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 20px;
+        border-left: 4px solid var(--primary-glow);
+    }
+
+    .prediction-text {
+        font-size: 1.4rem;
+        color: #f8fafc;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Buttons */
+    .btn-solid-custom {
+        background: var(--primary-glow);
+        color: #030712;
+        padding: 12px 30px;
+        border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .btn-outline-custom {
+        background: transparent;
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.2);
+        padding: 12px 30px;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-solid-custom:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+        color: #000;
+    }
+
+    @keyframes pulse-glow {
+        0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+        50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.2; }
+        100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+    }
+</style>
+
+{% endblock %}

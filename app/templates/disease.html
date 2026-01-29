@@ -1,0 +1,138 @@
+{% extends 'layout.html' %} {% block body %}
+
+<div class="container py-5 animate__animated animate__fadeIn">
+    <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold gradient-text" style="font-family: 'Outfit';">Plant Pathology Insights</h2>
+        <p class="text-secondary">Upload a high-resolution image of the affected leaf for rapid neural-network analysis.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            
+            <div class="upload-container">
+                <form class="form-signin" method="post" enctype="multipart/form-data" id="upload-form">
+                    
+                    <div class="upload-box" id="drop-zone" onclick="document.getElementById('inputfile').click()">
+                        <input type="file" name="file" id="inputfile" class="d-none" onchange="preview_image(event)" accept="image/*" required>
+                        
+                        <div id="upload-placeholder">
+                            <div class="upload-icon mb-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-cloud-arrow-up text-info" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M7.646 5.146a.5.5 0 0 1 .708 0l2 2a.5.5 0 0 1-.708.708L8.5 6.707V10.5a.5.5 0 0 1-1 0V6.707L6.354 7.854a.5.5 0 1 1-.708-.708l2-2z"/>
+                                    <path d="M4.406 3.342A5.53 5.53 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773 16 11.569 14.502 13 12.687 13H3.781C1.708 13 0 11.366 0 9.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383zm.653.757c-.757.653-1.153 1.44-1.153 2.056v.448l-.445.049C2.064 6.805 1 7.952 1 9.318 1 10.785 2.23 12 3.781 12h8.906C13.98 12 15 11.026 15 9.773c0-1.224-1.01-2.227-2.313-2.227h-.506v-.534C12.181 4.555 10.303 3 8 3a4.53 4.53 0 0 0-3.041 1.099z"/>
+                                </svg>
+                            </div>
+                            <h5 class="text-white">Click or Drop Image</h5>
+                            <p class="small text-secondary">Supported: JPG, PNG (Max 5MB)</p>
+                        </div>
+
+                        <div id="preview-wrapper" class="d-none">
+                            <div class="scanner-line"></div>
+                            <img id="output-image" class="img-fluid rounded-4 shadow-lg" />
+                            <div class="mt-3">
+                                <span class="badge rounded-pill bg-dark border border-secondary text-secondary">Image Captured</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-predict-large mt-4 w-100" type="submit">
+                        Diagnose Plant Health
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+  function preview_image(event) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      document.getElementById('upload-placeholder').classList.add('d-none');
+      var wrapper = document.getElementById('preview-wrapper');
+      wrapper.classList.remove('d-none');
+      var output = document.getElementById('output-image');
+      output.src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+  }
+</script>
+
+<style>
+    .upload-container {
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 30px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .upload-box {
+        border: 2px dashed rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 40px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        min-height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .upload-box:hover {
+        border-color: var(--primary-glow);
+        background: rgba(0, 229, 255, 0.03);
+    }
+
+    #preview-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    /* The "Scanning" Line Animation */
+    .scanner-line {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--primary-glow);
+        box-shadow: 0 0 15px var(--primary-glow);
+        z-index: 10;
+        animation: scan 2s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes scan {
+        0% { top: 0%; }
+        100% { top: 100%; }
+    }
+
+    .btn-predict-large {
+        background: var(--primary-glow);
+        color: #030712;
+        border: none;
+        padding: 16px;
+        border-radius: 15px;
+        font-weight: 800;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+    .btn-predict-large:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 229, 255, 0.4);
+        background: #fff;
+    }
+</style>
+
+{% endblock %}

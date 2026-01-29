@@ -1,0 +1,136 @@
+{% extends 'layout.html' %} {% block body %}
+
+<div class="container py-5 animate__animated animate__fadeIn">
+    <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold gradient-text" style="font-family: 'Outfit';">Nutrient Optimization</h2>
+        <p class="text-secondary">Input current soil concentration levels to receive tailored fertilizer simulations.</p>
+    </div>
+
+    <div class="lab-container mx-auto">
+        <form method="POST" action="{{ url_for('fert_recommend') }}">
+            <div class="row g-5">
+                
+                <div class="col-lg-6">
+                    <h5 class="text-info mb-4" style="font-family: 'Outfit'; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;">
+                        Soil Analysis (PPM)
+                    </h5>
+                    
+                    <div class="nutrient-input-wrap mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <label for="Nitrogen" class="text-white small fw-bold">NITROGEN (N)</label>
+                            <span class="badge bg-dark border border-secondary text-info">Essential</span>
+                        </div>
+                        <input type="number" class="form-lab-control" id="Nitrogen" name="nitrogen" placeholder="Current value" required />
+                    </div>
+
+                    <div class="nutrient-input-wrap mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <label for="Phosphorous" class="text-white small fw-bold">PHOSPHOROUS (P)</label>
+                        </div>
+                        <input type="number" class="form-lab-control" id="Phosphorous" name="phosphorous" placeholder="Current value" required />
+                    </div>
+
+                    <div class="nutrient-input-wrap mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <label for="Pottasium" class="text-white small fw-bold">POTASSIUM (K)</label>
+                        </div>
+                        <input type="number" class="form-lab-control" id="Pottasium" name="pottasium" placeholder="Current value" required />
+                    </div>
+                </div>
+
+                <div class="col-lg-6 d-flex flex-column justify-content-between">
+                    <div>
+                        <h5 class="text-info mb-4" style="font-family: 'Outfit'; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;">
+                            Target Domain
+                        </h5>
+                        <div class="nutrient-input-wrap">
+                            <label for="crop" class="text-white small fw-bold mb-2 d-block">SELECT INTENDED CROP</label>
+                            <select name="cropname" class="form-lab-control custom-select-icon" id="crop" required>
+                                <option value="" disabled selected>Choose from database...</option>
+                                <option>rice</option><option>maize</option><option>chickpea</option>
+                                <option>kidneybeans</option><option>pigeonpeas</option><option>mothbeans</option>
+                                <option>mungbean</option><option>blackgram</option><option>lentil</option>
+                                <option>pomegranate</option><option>banana</option><option>mango</option>
+                                <option>grapes</option><option>watermelon</option><option>muskmelon</option>
+                                <option>apple</option><option>orange</option><option>papaya</option>
+                                <option>coconut</option><option>cotton</option><option>jute</option>
+                                <option>coffee</option>
+                            </select>
+                        </div>
+                        <div class="mt-4 p-3 rounded-3" style="background: rgba(0, 229, 255, 0.05); border: 1px dashed rgba(0, 229, 255, 0.2);">
+                            <p class="small text-secondary m-0">
+                                <i class="bi bi-info-circle me-1"></i> The analyzer will calculate the delta between current levels and optimal crop requirements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <button type="submit" class="btn-lab-submit w-100">
+                            Calculate Requirements
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .lab-container {
+        max-width: 1000px;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        padding: 50px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .form-lab-control {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.3) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 12px;
+        padding: 14px 18px;
+        color: #fff !important;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .form-lab-control:focus {
+        border-color: var(--primary-glow) !important;
+        box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        outline: none;
+    }
+
+    /* Custom select styling for dark theme */
+    select.form-lab-control option {
+        background: #0f172a;
+        color: #fff;
+    }
+
+    .btn-lab-submit {
+        background: linear-gradient(135deg, var(--primary-glow), #00b8d4);
+        border: none;
+        padding: 18px;
+        border-radius: 15px;
+        color: #030712;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .btn-lab-submit:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 229, 255, 0.4);
+        filter: brightness(1.1);
+    }
+
+    .nutrient-input-wrap label {
+        letter-spacing: 0.5px;
+    }
+</style>
+
+{% endblock %}

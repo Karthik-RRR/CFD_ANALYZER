@@ -1,0 +1,131 @@
+{% extends 'layout.html' %} {% block body %}
+
+<div class="container py-5 animate__animated animate__fadeIn">
+    <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold gradient-text" style="font-family: 'Outfit';">Environmental Parameters</h2>
+        <p class="text-secondary">Input soil nutrients and local climate data for precise crop recommendation.</p>
+    </div>
+
+    <div class="form-container mx-auto">
+        <form method="POST" action="{{ url_for('crop_prediction') }}">
+            <div class="row g-4">
+                
+                <div class="col-md-4">
+                    <div class="input-glass-group">
+                        <label for="Nitrogen">Nitrogen (N)</label>
+                        <input type="number" class="form-glass-control" id="Nitrogen" name="nitrogen" placeholder="e.g. 50" required />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="input-glass-group">
+                        <label for="Phosphorous">Phosphorous (P)</label>
+                        <input type="number" class="form-glass-control" id="Phosphorous" name="phosphorous" placeholder="e.g. 50" required />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="input-glass-group">
+                        <label for="Pottasium">Potassium (K)</label>
+                        <input type="number" class="form-glass-control" id="Pottasium" name="pottasium" placeholder="e.g. 50" required />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-glass-group">
+                        <label for="ph">pH Level</label>
+                        <input type="number" step="0.01" class="form-glass-control" id="ph" name="ph" placeholder="0.0 - 14.0" required />
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-glass-group">
+                        <label for="Rainfall">Rainfall (mm)</label>
+                        <input type="number" step="0.01" class="form-glass-control" id="Rainfall" name="rainfall" placeholder="Annual avg" required />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-glass-group">
+                        <label for="sts">Regional State</label>
+                        <select onchange="print_city('state', this.selectedIndex);" id="sts" name="stt" class="form-glass-control" required></select>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="input-glass-group">
+                        <label for="state">Specific City</label>
+                        <select id="state" name="city" class="form-glass-control" required></select>
+                    </div>
+                </div>
+
+                <div class="col-12 text-center mt-5">
+                    <button type="submit" class="btn-predict">
+                        <span class="btn-text">Initialize Prediction</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script language="javascript">
+    // 1. Define your data (Example for India, add more as needed)
+    var state_arr = new Array("Andhra Pradesh", "Karnataka", "Maharashtra", "Tamil Nadu", "Uttar Pradesh");
+
+    var s_a = new Array();
+    s_a[0] = "";
+    s_a[1] = "Visakhapatnam|Vijayawada|Guntur|Nellore";
+    s_a[2] = "Bengaluru|Mysuru|Hubballi|Mangaluru";
+    s_a[3] = "Mumbai|Pune|Nagpur|Nashik";
+    s_a[4] = "Chennai|Coimbatore|Madurai|Salem";
+    s_a[5] = "Lucknow|Kanpur|Agra|Varanasi";
+
+    // 2. The function to populate States
+    function print_state(state_id) {
+        var option_str = document.getElementById(state_id);
+        option_str.length = 0;
+        option_str.options[0] = new Option('Select State', '');
+        option_str.selectedIndex = 0;
+        for (var i = 0; i < state_arr.length; i++) {
+            option_str.options[option_str.length] = new Option(state_arr[i], state_arr[i]);
+        }
+    }
+
+    // 3. The function to populate Cities based on State selection
+    function print_city(city_id, city_index) {
+        var option_str = document.getElementById(city_id);
+        option_str.length = 0;
+        option_str.options[0] = new Option('Select City', '');
+        option_str.selectedIndex = 0;
+        var city_arr = s_a[city_index].split("|");
+        for (var i = 0; i < city_arr.length; i++) {
+            option_str.options[option_str.length] = new Option(city_arr[i], city_arr[i]);
+        }
+    }
+
+    // 4. Initialize on load
+    document.addEventListener("DOMContentLoaded", function() {
+        print_state("sts");
+    });
+</script>
+
+<style>
+    /* Your existing CSS remains the same */
+    .form-container {
+        max-width: 900px;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 40px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .input-glass-group { display: flex; flex-direction: column; gap: 8px; }
+    .input-glass-group label { font-size: 0.85rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-left: 4px; }
+    .form-glass-control { background: rgba(255, 255, 255, 0.05) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; border-radius: 12px !important; padding: 12px 16px !important; color: #fff !important; transition: all 0.3s ease; }
+    .form-glass-control:focus { background: rgba(255, 255, 255, 0.1) !important; border-color: #00e5ff !important; box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); outline: none; }
+    select.form-glass-control option { background: #0f172a; color: #fff; }
+    .btn-predict { position: relative; padding: 16px 48px; background: #00e5ff; border: none; border-radius: 14px; color: #030712; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: 0.3s; overflow: hidden; }
+    .btn-predict:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.4); }
+    .btn-text { position: relative; z-index: 2; }
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+</style>
+
+{% endblock %}

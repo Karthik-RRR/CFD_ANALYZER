@@ -1,0 +1,1 @@
+weather_api_key = "6b185321daecb68d779ecb229ec9b13d"
