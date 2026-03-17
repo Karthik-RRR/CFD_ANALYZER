@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  hariyali:
+    build: .
+    container_name: hariyali-app
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./models:/app/models
+      - ./app/static/uploads:/app/app/static/uploads
+    restart: unless-stopped

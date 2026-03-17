@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.env
+.venv
+venv/
+env/
+.git/
+.gitignore
+*.md
+.DS_Store
+
+# Notebook files — not needed at runtime
+notebooks/
+Data-raw/
+Data-processed/
+
+# Don't bake large model files into image — mount via volume instead
+models/
+*.pt
+*.pth
+*.pkl
